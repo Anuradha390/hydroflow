@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: hydroflow
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        sync: false
+    # Optional: add a MySQL DATABASE_URL (Render MySQL / PlanetScale / TiDB)
+    # in the dashboard to persist forecast runs, scenarios & alert rules.
+    # Without it the app still runs fully — saves simply report unavailable.
